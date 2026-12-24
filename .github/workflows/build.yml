@@ -9,6 +9,9 @@ on:
       - master
     tags:
       - "*"
+  # weekly run on master: changes of the runner images, Python or the tools show up here, not in an unrelated pull request
+  schedule:
+    - cron: "17 5 * * 1"
 
 jobs:
   test:
@@ -48,7 +51,21 @@ jobs:
         uses: pre-commit/action@v3.0.1
 
       - name: Install test dependencies
-        run: python -m pip install --upgrade pip tox
+        # tox in the version of uv.lock (updated by reviewed Dependabot pull requests), not the latest release
+        shell: bash
+        run: |
+          python -m pip install uv
+          uv export --frozen --only-group dev --no-hashes --no-emit-project --output-file "${RUNNER_TEMP}/constraints.txt"
+          python -m pip install --constraint "${RUNNER_TEMP}/constraints.txt" tox
+
+      # to compare a failing run with the last passing one
+      - name: Show the versions of the environment
+        shell: bash
+        run: |
+          echo "runner image: ${ImageOS:-unknown} ${ImageVersion:-unknown}"
+          python --version
+          python -m pip --version
+          python -m tox --version
 
       - name: Run tox
         run: tox
@@ -60,7 +77,14 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [windows-latest, macos-latest]
+        include:
+          # pinned workaround: with the Python 3.14.11 of the runner image, `pip install` of the built wheel fails on Windows
+          # ("Blocked import of 'encodings.cp437' after pip install started"), with 3.14.10 it passes.
+          # Unpin ("3.14") when the cause is fixed
+          - os: windows-latest
+            python-version: "3.14.10"
+          - os: macos-latest
+            python-version: "3.14"
     env:
       TOXENV: py314,py314-numba
       TOX_SKIP_MISSING_INTERPRETERS: False
@@ -71,10 +95,24 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v7
         with:
-          python-version: "3.14"
+          python-version: ${{ matrix.python-version }}
 
       - name: Install test dependencies
-        run: python -m pip install --upgrade pip tox
+        # tox in the version of uv.lock (updated by reviewed Dependabot pull requests), not the latest release
+        shell: bash
+        run: |
+          python -m pip install uv
+          uv export --frozen --only-group dev --no-hashes --no-emit-project --output-file "${RUNNER_TEMP}/constraints.txt"
+          python -m pip install --constraint "${RUNNER_TEMP}/constraints.txt" tox
+
+      # to compare a failing run with the last passing one
+      - name: Show the versions of the environment
+        shell: bash
+        run: |
+          echo "runner image: ${ImageOS:-unknown} ${ImageVersion:-unknown}"
+          python --version
+          python -m pip --version
+          python -m tox --version
 
       - name: Run tox
         run: tox
@@ -91,7 +129,21 @@ jobs:
           python-version: "3.12"
 
       - name: Install test dependencies
-        run: python -m pip install --upgrade pip tox
+        # tox in the version of uv.lock (updated by reviewed Dependabot pull requests), not the latest release
+        shell: bash
+        run: |
+          python -m pip install uv
+          uv export --frozen --only-group dev --no-hashes --no-emit-project --output-file "${RUNNER_TEMP}/constraints.txt"
+          python -m pip install --constraint "${RUNNER_TEMP}/constraints.txt" tox
+
+      # to compare a failing run with the last passing one
+      - name: Show the versions of the environment
+        shell: bash
+        run: |
+          echo "runner image: ${ImageOS:-unknown} ${ImageVersion:-unknown}"
+          python --version
+          python -m pip --version
+          python -m tox --version
 
       - name: Check the coverage
         run: tox -e cov-jit-off,cov-no-numba,coverage

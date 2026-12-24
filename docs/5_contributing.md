@@ -12,6 +12,7 @@ contributing/workflow
 contributing/unblock-and-rerank
 contributing/implement-next
 contributing/testing
+contributing/ci
 contributing/code-style
 contributing/codebase-map
 contributing/invariants
