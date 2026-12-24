@@ -51,12 +51,7 @@ jobs:
         uses: pre-commit/action@v3.0.1
 
       - name: Install test dependencies
-        # tox in the version of uv.lock (updated by reviewed Dependabot pull requests), not the latest release
-        shell: bash
-        run: |
-          python -m pip install uv
-          uv export --frozen --only-group dev --no-hashes --no-emit-project --output-file "${RUNNER_TEMP}/constraints.txt"
-          python -m pip install --constraint "${RUNNER_TEMP}/constraints.txt" tox
+        run: python -m pip install --upgrade pip tox
 
       # to compare a failing run with the last passing one
       - name: Show the versions of the environment
@@ -98,12 +93,7 @@ jobs:
           python-version: ${{ matrix.python-version }}
 
       - name: Install test dependencies
-        # tox in the version of uv.lock (updated by reviewed Dependabot pull requests), not the latest release
-        shell: bash
-        run: |
-          python -m pip install uv
-          uv export --frozen --only-group dev --no-hashes --no-emit-project --output-file "${RUNNER_TEMP}/constraints.txt"
-          python -m pip install --constraint "${RUNNER_TEMP}/constraints.txt" tox
+        run: python -m pip install --upgrade pip tox
 
       # to compare a failing run with the last passing one
       - name: Show the versions of the environment
@@ -129,12 +119,7 @@ jobs:
           python-version: "3.12"
 
       - name: Install test dependencies
-        # tox in the version of uv.lock (updated by reviewed Dependabot pull requests), not the latest release
-        shell: bash
-        run: |
-          python -m pip install uv
-          uv export --frozen --only-group dev --no-hashes --no-emit-project --output-file "${RUNNER_TEMP}/constraints.txt"
-          python -m pip install --constraint "${RUNNER_TEMP}/constraints.txt" tox
+        run: python -m pip install --upgrade pip tox
 
       # to compare a failing run with the last passing one
       - name: Show the versions of the environment

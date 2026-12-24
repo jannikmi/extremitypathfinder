@@ -2,8 +2,7 @@
 
 CI (`.github/workflows/build.yml`) runs on pull requests, on pushes to `master` and weekly on `master`.
 The weekly run shows changes of the runner images, Python or the tools there, not in an unrelated pull request.
-The jobs install tox in the version of `uv.lock` (Dependabot updates it in reviewed pull requests) and print the
-versions of the runner image, Python, pip and tox, to compare a failing run with a passing one.
+The jobs print the versions of the runner image, Python, pip and tox, to compare a failing run with a passing one.
 
 ## Failures that the change did not cause
 
