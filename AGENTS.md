@@ -64,6 +64,7 @@ make release-check                 # build and validate the release artifacts
 | --- | --- |
 | any change to the package | `docs/contributing/invariants.md`, `docs/contributing/codebase-map.md` |
 | writing or running tests | `docs/contributing/testing.md` |
+| CI workflows, failing checks | `docs/contributing/ci.md` |
 | style and linting | `docs/contributing/code-style.md` |
 | prioritising issues, branches, commits, pull requests | `docs/contributing/workflow.md` |
 | unblocking issues and re-ranking their priorities | `docs/contributing/unblock-and-rerank.md` |

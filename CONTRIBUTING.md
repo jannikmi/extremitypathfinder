@@ -44,6 +44,7 @@ Whether fixing bugs or implementing features, start with the issues labelled "pr
 | [Unblock and re-rank](docs/contributing/unblock-and-rerank.md) | unblock the most important issues and update their priorities |
 | [Implement the next issue](docs/contributing/implement-next.md) | pick, claim and implement the most important ready issues |
 | [Testing](docs/contributing/testing.md) | run or write tests |
+| [CI](docs/contributing/ci.md) | change the CI workflows or handle a failing check |
 | [Code style](docs/contributing/code-style.md) | write code |
 | [Codebase map](docs/contributing/codebase-map.md) | look for the place to make a change |
 | [Invariants](docs/contributing/invariants.md) | change anything in the package (read this first) |
