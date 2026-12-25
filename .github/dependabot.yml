@@ -1,9 +1,14 @@
 version: 2
 updates:
+  # one pull request for all Python dependency updates of a week
   - package-ecosystem: "uv"
     directory: "/"
     schedule:
       interval: "weekly"
+    groups:
+      uv:
+        patterns:
+          - "*"
   # keep the GitHub Actions used in the workflows up to date
   # (e.g. avoid deprecated Node.js runtimes, see #76)
   - package-ecosystem: "github-actions"
