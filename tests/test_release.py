@@ -344,7 +344,7 @@ def test_benchmarks_up_to_date(benchmarked_dir):
     )
     write_lock(benchmarked_dir, {"extremitypathfinder": "2.9.0", "numpy": "2.5.4"})
     # other files, the version of the package and a later commit do not matter
-    (benchmarked_dir / "README.rst").write_text("changed", encoding="utf-8")
+    (benchmarked_dir / "README.md").write_text("changed", encoding="utf-8")
     git(benchmarked_dir, "add", ".")
     git(benchmarked_dir, "commit", "--quiet", "-m", "docs")
     assert outdated_benchmarks(benchmarked_dir) == []

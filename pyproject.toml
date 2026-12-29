@@ -2,7 +2,7 @@
 name = "extremitypathfinder"
 version = "4.0.0"
 description = "python package for fast shortest path computation on 2D polygon or grid maps"
-readme = "README.rst"
+readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
 authors = [{ name = "Jannik Kissinger", email = "github@michelfe.it" }]

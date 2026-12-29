@@ -1,6 +1,6 @@
 """The Python examples of the user documentation run and give the results their comments state (#246)
 
-The ``code-block:: python`` directives of a page are executed in order in one namespace, like a reader copying them.
+The Python code blocks of a page (``code-block:: python`` directives, fenced blocks in Markdown) are executed in order in one namespace, like a reader copying them.
 """
 
 import ast
@@ -16,7 +16,7 @@ ROOT = Path(__file__).parent.parent
 
 # the pages whose examples run, each after the pages whose names it uses
 PAGES = {
-    "README.rst": [],
+    "README.md": [],
     "docs/0_getting_started.rst": [],
     "docs/1_usage.rst": [],
     # a shortened example using the names defined on the getting started page
@@ -37,6 +37,10 @@ OPTIONAL_PACKAGES = {
 DIRECTIVE = re.compile(
     r"^(?P<indent>[ \t]*)\.\. (?:code-block|code|sourcecode):: python[ \t]*$"
 )
+FENCED_BLOCK = re.compile(
+    r"^(?P<indent>[ \t]*)```python[ \t]*\n(?P<code>.*?)^(?P=indent)```[ \t]*$",
+    re.MULTILINE | re.DOTALL,
+)
 # e.g. "# path: [(4.5, 1.0), (3.0, 7.0), (4.0, 8.5)], length: 7.987..." or "# length: 11.908... (...)"
 RESULT_COMMENT = re.compile(
     r"^# (?:path: (?P<path>\[.*\]), )?length: (?P<length>\d+\.\d+)\.\.\."
@@ -44,8 +48,14 @@ RESULT_COMMENT = re.compile(
 
 
 def python_blocks(page: str) -> list[str]:
-    """the contents of the Python code directives of a page, dedented (also nested ones, e.g. in a list)"""
-    lines = (ROOT / page).read_text(encoding="utf-8").splitlines()
+    """the contents of the Python code blocks of a page, dedented (also nested ones, e.g. in a list)"""
+    source = (ROOT / page).read_text(encoding="utf-8")
+    if page.endswith(".md"):
+        return [
+            textwrap.dedent(match["code"]).strip()
+            for match in FENCED_BLOCK.finditer(source)
+        ]
+    lines = source.splitlines()
     blocks = []
     for i, line in enumerate(lines):
         match = DIRECTIVE.match(line)
@@ -71,7 +81,7 @@ def python_blocks(page: str) -> list[str]:
 
 def test_every_page_with_examples_is_listed():
     """new pages with Python examples must be run or excluded with a reason"""
-    pages = ["README.rst"] + [
+    pages = ["README.md"] + [
         p.relative_to(ROOT).as_posix() for p in sorted((ROOT / "docs").glob("*.rst"))
     ]
     with_examples = {page for page in pages if python_blocks(page)}
@@ -119,7 +129,7 @@ def test_examples_run(page, tmp_path, monkeypatch):
     finally:
         if "matplotlib.pyplot" in sys.modules:
             sys.modules["matplotlib.pyplot"].close("all")
-    if page in ("README.rst", "docs/1_usage.rst"):
+    if page in ("README.md", "docs/1_usage.rst"):
         # the pages stating results
         assert checked > 0
     if skipped:

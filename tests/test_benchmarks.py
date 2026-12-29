@@ -609,7 +609,7 @@ def test_derived_text_is_marked(tmp_path):
     # the text derived from the results must stay marked, so that a full run lists it for updating
     marked = {str(path) for path in run.derived_text_files()}
     assert {
-        "README.rst",
+        "README.md",
         "docs/0_getting_started.rst",
         "docs/7_benchmark_method.rst",
         "docs/7_performance.rst",
@@ -621,7 +621,11 @@ def test_derived_text_is_marked(tmp_path):
     (tmp_path / "docs" / "other.rst").write_text(
         f"mentions {run.DERIVED_MARKER}: in prose\n"
     )
-    assert run.derived_text_files(tmp_path) == [Path("docs/page.rst")]
+    (tmp_path / "README.md").write_text(f"<!-- {run.DERIVED_MARKER}: claim -->\n")
+    assert run.derived_text_files(tmp_path) == [
+        Path("README.md"),
+        Path("docs/page.rst"),
+    ]
 
 
 def test_rendering_a_full_run_lists_the_derived_text(tmp_path, capsys):

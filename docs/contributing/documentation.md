@@ -12,7 +12,8 @@ uv run tox -e docs     # the strict build of CI: warnings are errors
 
 ## Formats
 
-- The user documentation (`docs/*.rst`), `README.rst` and `CHANGELOG.rst` are reStructuredText.
+- The user documentation (`docs/*.rst`) and `CHANGELOG.rst` are reStructuredText.
+- `README.md` is Markdown: it is also the PyPI description, and PyPI renders Markdown.
 - The contributing guide (`CONTRIBUTING.md`, `docs/contributing/*.md`) and `AGENTS.md` are Markdown,
   rendered by [MyST](https://myst-parser.readthedocs.io/). `docs/5_contributing.md` includes `CONTRIBUTING.md`.
 
@@ -31,7 +32,7 @@ The Markdown files are read on GitHub and in the HTML documentation, so links mu
 
 - Document changed behaviour in the same pull request: the usage page, docstrings (the API page is generated from them),
   and the README if its example or feature list is affected.
-- The Python examples (`code-block:: python`) of the README and the user pages run in `tests/test_documentation.py`,
+- The Python examples (`code-block:: python`, fenced `python` blocks in the README) of the README and the user pages run in `tests/test_documentation.py`,
   per page in order, as a reader copies them. A comment `# path: [...], length: 7.987...` or `# length: ...`
   in the last line of a block states its result and is compared. A new page with examples must be listed there.
 - No measured numbers in static pages (README, the pages under `docs/`, docstrings, comments) and in the changelog:
