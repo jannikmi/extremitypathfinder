@@ -5,7 +5,7 @@ Unreleased
 
 - citation: the Zenodo DOI 10.5281/zenodo.24316506 cites all versions (``CITATION.cff``, badge and citing sections
   of the README and the About page, #199).
-- documentation: the README is Markdown, because PyPI stopped rendering the reStructuredText descriptions
+- documentation: the README is Markdown, because PyPI temporarily does not render the reStructuredText descriptions
   of new releases (#312).
 
 
