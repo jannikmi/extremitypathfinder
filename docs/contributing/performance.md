@@ -61,9 +61,9 @@ The comparison with Polyanya (#170) is separate: `benchmarks/polyanya/compare.py
 The results render the tables and figures, not the text derived from them
 (the performance page take-aways, the pyvisgraph comparison, the Numba claims)
 nor the figures and claims of the [JOSS paper](paper.md).
-It is marked with `.. benchmark-derived:` comments, each covering the text up to the next heading.
-A full run lists the files with one (or `git grep -n '\.\. benchmark-derived:'`). Update every marked passage in the pull request of the results.
-Mark new derived text the same way, and keep it qualitative (cf. [Documentation](documentation.md#content)).
+Comments (`.. benchmark-derived:`, in the README `<!-- benchmark-derived: -->`) mark it, each covering the text up to the next heading.
+A full run lists these files (or `git grep -nE '(\.\.|<!--) benchmark-derived:'`). Update all marked passages in the results pull request.
+Mark new derived text likewise, qualitatively (cf. [Documentation](documentation.md#content)).
 
 ### Full run on a laptop
 

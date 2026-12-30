@@ -129,12 +129,12 @@ def query_stats(times_ns: list[int]) -> dict | None:
 # marks the text derived from the benchmark results (take-aways, ratios, claims about Numba),
 # cf. docs/contributing/performance.md#after-a-full-run
 DERIVED_MARKER = "benchmark-derived"
-_DERIVED_DIRECTIVE = re.compile(rf"^\s*\.\. {DERIVED_MARKER}:", re.MULTILINE)
+_DERIVED_DIRECTIVE = re.compile(rf"^\s*(?:\.\.|<!--) {DERIVED_MARKER}:", re.MULTILINE)
 
 
 def derived_text_files(root: Path = REPO_ROOT) -> list[Path]:
     """the documentation files with text derived from the benchmark results, to update after a full run"""
-    candidates = [root / "README.rst", *sorted((root / "docs").rglob("*.rst"))]
+    candidates = [root / "README.md", *sorted((root / "docs").rglob("*.rst"))]
     return [
         path.relative_to(root)
         for path in candidates
