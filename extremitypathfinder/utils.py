@@ -771,7 +771,9 @@ def _try_extraction(json_data: Mapping[str, Any], key: str) -> Any:
     try:
         extracted_data = json_data[key]
     except KeyError as e:
-        raise ValueError(f"The expected key {key} was not found in the JSON file:\n{e}")
+        raise ValueError(
+            f"The expected key {key} was not found in the JSON file:\n{e}"
+        ) from e
     return extracted_data
 
 

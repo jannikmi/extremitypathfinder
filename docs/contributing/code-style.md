@@ -4,13 +4,10 @@ The pre-commit hooks enforce most of the style. Run `make check` (or `uv run pre
 
 ## Linting and formatting
 
-- **ruff** lints (default rules, fixes applied automatically) and formats the code.
-- **flake8** with `flake8-bugbear`, `flake8-comprehensions` and `flake8-tidy-imports` checks the package
-  (not `docs/`, `scripts/` and `tests/`) with a maximum line length of 120.
+- **ruff** lints (configured in `[tool.ruff.lint]` of `pyproject.toml`: default rules, `B`, `C4`, `TID`, `E501`
+  at 120 characters outside `docs/`, `scripts/` and `tests/`, and the package-only safety rules; fixes applied
+  automatically) and formats the code at its default line length of 88.
 - **pyupgrade** keeps the syntax modern, **blacken-docs** formats code examples in the documentation.
-
-The configuration lives in `.pre-commit-config.yaml`. Moving it to `pyproject.toml` and replacing flake8 with ruff rules
-is tracked in [#173](https://github.com/jannikmi/extremitypathfinder/issues/173).
 
 ## Conventions
 

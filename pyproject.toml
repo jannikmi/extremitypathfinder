@@ -115,17 +115,26 @@ entry-points = ["CONTRIBUTING.md"]
 # reason = "why splitting or condensing it would make it worse"
 
 [tool.ruff.lint]
+# Keep default rules (E4, E7, E9, F) plus the former flake8 plugins (bugbear, comprehensions,
+# tidy-imports) and the 120-character line ceiling.
+# B905 (zip() without strict=) was not enforced by flake8 here; ignore it to keep this migration scoped.
 # no quiet fallbacks, no assertions in the package (cf. docs/contributing/invariants.md and code-style.md):
 # assertions, blanket ``except`` clauses and swallowed broad exceptions
-extend-select = ["S101", "S110", "S112", "BLE001", "E722"]
+extend-select = ["B", "C4", "TID", "E501", "S101", "S110", "S112", "BLE001", "E722"]
+ignore = ["B905"]
+
+[tool.ruff.lint.pycodestyle]
+# match the former flake8 --max-line-length=120 while keeping the formatter at its default 88
+max-line-length = 120
 
 [tool.ruff.lint.per-file-ignores]
-# assertions are the idiom of tests and scripts, only the package must not use them
-"tests/**" = ["S101"]
-"scripts/**" = ["S101"]
+# assertions are the idiom of tests and scripts, only the package must not use them;
+# B/C4/TID/E501 keep the former flake8 scope (docs/, scripts/ and tests/ were excluded)
+"tests/**" = ["S101", "B", "C4", "TID", "E501"]
+"scripts/**" = ["S101", "B", "C4", "TID", "E501"]
 "benchmarks/**" = ["S101"]
 "prototypes/**" = ["S101"]
-"docs/**" = ["S101"]
+"docs/**" = ["S101", "B", "C4", "TID", "E501"]
 
 [tool.mypy]
 # static type checking of the package (pre-commit hook, cf. docs/contributing/code-style.md)
