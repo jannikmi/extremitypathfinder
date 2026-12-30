@@ -78,8 +78,6 @@ jobs:
           # Unpin ("3.14") when the cause is fixed
           - os: windows-latest
             python-version: "3.14.10"
-          - os: macos-latest
-            python-version: "3.14"
     env:
       TOXENV: py314,py314-numba
       TOX_SKIP_MISSING_INTERPRETERS: False
