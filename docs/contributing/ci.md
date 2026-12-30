@@ -15,3 +15,5 @@ A failure that no change of the pull request explains (e.g. a Dependabot pull re
    with a comment that says why and when to remove the pin).
 4. Never make a job non-blocking and never merge with a failing `ci-passed`:
    each job exists to catch regressions on its platform.
+   Only a maintainer decides an exception. `test-macos` is one while macOS runners are scarce:
+   `ci-passed` does not need it, so read its result before merging. A test failure there still needs a fix.

@@ -78,8 +78,6 @@ jobs:
           # Unpin ("3.14") when the cause is fixed
           - os: windows-latest
             python-version: "3.14.10"
-          - os: macos-latest
-            python-version: "3.14"
     env:
       TOXENV: py314,py314-numba
       TOX_SKIP_MISSING_INTERPRETERS: False
@@ -91,6 +89,37 @@ jobs:
         uses: actions/setup-python@v7
         with:
           python-version: ${{ matrix.python-version }}
+
+      - name: Install test dependencies
+        run: python -m pip install --upgrade pip tox
+
+      # to compare a failing run with the last passing one
+      - name: Show the versions of the environment
+        shell: bash
+        run: |
+          echo "runner image: ${ImageOS:-unknown} ${ImageVersion:-unknown}"
+          python --version
+          python -m pip --version
+          python -m tox --version
+
+      - name: Run tox
+        run: tox
+
+  # the same tests on macOS. Not needed by `ci-passed`, so it does not block merging: macOS runners are scarce,
+  # and a job which never gets one is cancelled. Add it back to the matrix of `test-other-os` once they are available
+  test-macos:
+    runs-on: macos-latest
+    env:
+      TOXENV: py314,py314-numba
+      TOX_SKIP_MISSING_INTERPRETERS: False
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
 
       - name: Install test dependencies
         run: python -m pip install --upgrade pip tox
