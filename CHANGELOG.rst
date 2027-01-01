@@ -12,6 +12,7 @@ Unreleased
 internal:
 
 - linting: ruff replaces flake8 and its plugins, configured in ``pyproject.toml`` (#173).
+  Thanks to `zwei0213 <https://github.com/zwei0213>`__!
 
 
 4.0.0 (2026-11-17)
