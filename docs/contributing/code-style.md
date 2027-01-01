@@ -4,9 +4,10 @@ The pre-commit hooks enforce most of the style. Run `make check` (or `uv run pre
 
 ## Linting and formatting
 
-- **ruff** lints (configured in `[tool.ruff.lint]` of `pyproject.toml`: default rules, `B`, `C4`, `TID`, `E501`
-  at 120 characters outside `docs/`, `scripts/` and `tests/`, and the package-only safety rules; fixes applied
-  automatically) and formats the code at its default line length of 88.
+- **ruff** lints (fixes applied automatically) and formats the code (default line length of 88).
+  The rules are configured in `[tool.ruff.lint]` of `pyproject.toml`: the defaults of ruff, all of `E4`, `E7`, `E9` and `F`,
+  `B`, `C4`, `TID`, a maximum line length of 120 (`E501`) and the safety rules of the package.
+  Exceptions per directory (e.g. assertions in `tests/`) are single rules, not whole groups.
 - **pyupgrade** keeps the syntax modern, **blacken-docs** formats code examples in the documentation.
 
 ## Conventions
