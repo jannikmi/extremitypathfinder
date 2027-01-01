@@ -1158,7 +1158,7 @@ def _cmp_edge_and_vertex_idxs(
         edge_vertex_idxs += offset
         vertex_edge_idxs += offset
         offset += len(edge_vertex_idxs)
-    edge_vertex_idxs, vertex_edge_idxs = zip(*edge_and_vertex_indices)
+    edge_vertex_idxs, vertex_edge_idxs = zip(*edge_and_vertex_indices, strict=True)
     edge_vertex_idxs = np.concatenate(edge_vertex_idxs, axis=0)
     vertex_edge_idxs = np.concatenate(vertex_edge_idxs, axis=0)
     return edge_vertex_idxs, vertex_edge_idxs

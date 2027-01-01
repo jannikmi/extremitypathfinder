@@ -59,7 +59,7 @@ def inside_polygon(p, coords, border_value: bool) -> bool:
     ((x, y),) = _fractions(p)
     inside = False
     for (x1, y1), (x2, y2) in zip(
-        _fractions(*coords[-1:], *coords[:-1]), _fractions(*coords)
+        _fractions(*coords[-1:], *coords[:-1]), _fractions(*coords), strict=True
     ):
         if (y > y1) != (y > y2) and x1 + (y - y1) * (x2 - x1) / (y2 - y1) >= x:
             inside = not inside
@@ -70,7 +70,7 @@ def signed_area2(coords) -> Fraction:
     """twice the signed area, negated: positive for clockwise numbering (cf. ``_has_clockwise_numbering()``)"""
     total = Fraction(0)
     for (x1, y1), (x2, y2) in zip(
-        _fractions(*coords[-1:], *coords[:-1]), _fractions(*coords)
+        _fractions(*coords[-1:], *coords[:-1]), _fractions(*coords), strict=True
     ):
         total += (x2 - x1) * (y2 + y1)
     return total

@@ -56,7 +56,7 @@ def test_angle_representations_order_directions_exactly(rng):
     pairs = _vector_pairs(rng)
     vectorised, _ = reps_n_distances(pairs.reshape(-1, 2))
     vectorised = vectorised.reshape(-1, 2)
-    for (u, v), (rep_u, rep_v) in zip(pairs, vectorised):
+    for (u, v), (rep_u, rep_v) in zip(pairs, vectorised, strict=True):
         assert _compute_repr_n_dist(u)[0] == rep_u
         assert _compute_repr_n_dist(v)[0] == rep_v
         assert _sign(rep_u - rep_v) == _sign(exact.rep(u) - exact.rep(v)), (u, v)
@@ -98,7 +98,7 @@ def test_inside_polygon_exactly(rng, scale):
         polygon = _star_polygon(rng, scale)
         # vertices, points on and next to the edges (integer), random points
         queries = list(polygon)
-        for p1, p2 in zip(np.roll(polygon, 1, axis=0), polygon):
+        for p1, p2 in zip(np.roll(polygon, 1, axis=0), polygon, strict=True):
             queries.append(p1 + 2 * ((p2 - p1) // 4))
             queries.append(np.floor((p1 + p2) / 2) + rng.integers(-1, 2, size=2))
         queries += list(rng.integers(-scale, scale + 1, size=(50, 2)).astype(float))
@@ -166,7 +166,7 @@ def test_in_wedges_exactly_near_the_bounding_rays(rng):
     start, end = rng.integers(-LARGE, LARGE + 1, size=(2, NR_CASES, 2))
     factors = rng.integers(1, 100, size=NR_CASES)
     units = rng.integers(-1, 2, size=(NR_CASES, 2))
-    for a, b, k, unit in zip(start, end, factors, units):
+    for a, b, k, unit in zip(start, end, factors, units, strict=True):
         a, b = a.astype(float), b.astype(float)
         rep_a, rep_b = _rep(a), _rep(b)
         if not (a.any() and b.any()) or rep_a == rep_b:
@@ -231,7 +231,8 @@ def test_in_wedges_mask_of_a_single_ray_is_the_whole_circle():
     mask = point.in_wedges_mask(reps, vectors, [(rep, rep)])
     assert mask.all()
     assert [
-        point.in_wedges(float(r), v, [(rep, rep)]) for r, v in zip(reps, vectors)
+        point.in_wedges(float(r), v, [(rep, rep)])
+        for r, v in zip(reps, vectors, strict=True)
     ] == [True] * 5
 
 

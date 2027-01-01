@@ -474,7 +474,7 @@ def draw_graph_reduction(axes, marker_size: float = 3.5, path_width: float = 3.0
             f" {sum(map(len, environment.graph.values())) // 2} edges"
         ),
     )
-    for ax, title in zip(axes, titles):
+    for ax, title in zip(axes, titles, strict=True):
         ax.set_axis_off()
         margin = 0.4
         ax.set_xlim(-margin, 50.0 + margin)

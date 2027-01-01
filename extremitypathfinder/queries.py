@@ -487,6 +487,7 @@ def _find_visible_from_query_point(
     for rep, dist in zip(
         vert_idx2repr[graph_nodes].tolist(),
         vert_idx2dist[graph_nodes].tolist(),
+        strict=True,
     ):
         if dist < closest_node.get(rep, np.inf):
             closest_node[rep] = dist

@@ -152,7 +152,7 @@ def test_vectorised_representations_are_identical():
         ]
     )
     representations, distances = reps_n_distances(vectors)
-    for vector, rep, distance in zip(vectors, representations, distances):
+    for vector, rep, distance in zip(vectors, representations, distances, strict=True):
         expected_rep, expected_distance = _compute_repr_n_dist(vector)
         assert distance == expected_distance
         if np.isnan(expected_rep):

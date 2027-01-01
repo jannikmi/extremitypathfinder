@@ -77,7 +77,7 @@ def _random_query_points(env_params, seed: int, n: int = NR_QUERY_POINTS):
     edges = [
         (p1, p2)
         for polygon in polygons
-        for p1, p2 in zip(polygon, polygon[1:] + polygon[:1])
+        for p1, p2 in zip(polygon, polygon[1:] + polygon[:1], strict=True)
     ]
     rng = np.random.default_rng(seed)
     points = []
@@ -143,7 +143,7 @@ def _on_border(point, polygon) -> bool:
         _orientation(p1, p2, point) == 0.0
         and min(p1[0], p2[0]) <= point[0] <= max(p1[0], p2[0])
         and min(p1[1], p2[1]) <= point[1] <= max(p1[1], p2[1])
-        for p1, p2 in zip(polygon, polygon[1:] + polygon[:1])
+        for p1, p2 in zip(polygon, polygon[1:] + polygon[:1], strict=True)
     )
 
 
@@ -164,7 +164,7 @@ def _assert_path_in_free_space(path, length, env_params):
                 f"segment {a} - {b} runs through a hole"
             )
         for polygon in polygons:
-            for edge in zip(polygon, polygon[1:] + polygon[:1]):
+            for edge in zip(polygon, polygon[1:] + polygon[:1], strict=True):
                 assert not _properly_intersects(a, b, *edge), (
                     f"segment {a} - {b} crosses the edge {edge}"
                 )
@@ -418,7 +418,7 @@ def _vertex_and_edge_points(environment):
     for polygon in [environment.boundary_polygon, *environment.holes]:
         if polygon is None:
             continue
-        for p1, p2 in zip(polygon, np.roll(polygon, -1, axis=0)):
+        for p1, p2 in zip(polygon, np.roll(polygon, -1, axis=0), strict=True):
             points.append(tuple(map(float, p1)))
             points.append(tuple(map(float, (p1 + p2) / 2.0)))
     return [p for p in points if environment.within_map(np.array(p))]
@@ -564,7 +564,7 @@ def test_wedge_masks_match_the_scalar_tests(environment, query_points):
             found = point.in_wedges_mask(reps, vectors, wedge_set)
             expected = [
                 point.in_wedges(rep, vector, wedge_set)
-                for rep, vector in zip(reps.tolist(), vectors)
+                for rep, vector in zip(reps.tolist(), vectors, strict=True)
             ]
             assert found.tolist() == expected, f"from {coords[origin]}"
         if point.is_extremity:

@@ -56,7 +56,7 @@ def test_blocked_candidates_equal_brute_force(seed, nr_candidates):
     )
 
     expected = np.zeros(nr_candidates, dtype=bool)
-    for edge, first, last in zip(edges, firsts, lasts):
+    for edge, first, last in zip(edges, firsts, lasts, strict=True):
         for candidate in range(first, last + 1):
             expected[candidate] |= _behind_edge(
                 edge, candidate, edge_terms, candidate_terms, *no_own_edges

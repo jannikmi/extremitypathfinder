@@ -34,7 +34,7 @@ def assert_same_environment(loaded, original):
     else:
         assert np.array_equal(loaded.boundary_polygon, original.boundary_polygon)
     assert len(loaded.holes) == len(original.holes)
-    for loaded_hole, hole in zip(loaded.holes, original.holes):
+    for loaded_hole, hole in zip(loaded.holes, original.holes, strict=True):
         assert np.array_equal(loaded_hole, hole)
     # bit-identical weights and the same order of the neighbours (the search breaks ties the same way)
     assert graph_data(loaded) == graph_data(original)

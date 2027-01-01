@@ -50,7 +50,7 @@ def _vertices_and_edge_midpoints(env_params, step: int = 1):
     points = []
     for polygon in polygons + holes:
         polygon = [tuple(map(float, p)) for p in polygon]
-        for p, q in zip(polygon, polygon[1:] + polygon[:1]):
+        for p, q in zip(polygon, polygon[1:] + polygon[:1], strict=True):
             points += [p, ((p[0] + q[0]) / 2, (p[1] + q[1]) / 2)]
     return points[::step]
 
