@@ -10,7 +10,7 @@ The pre-commit hooks enforce most of the style. Run `make check` (or `uv run pre
   of the package. The defaults differ between versions of ruff, so run the pinned one: `uv run pre-commit run ruff-check`.
   Exceptions per directory (e.g. assertions in `tests/`) are single rules, not whole groups.
 - The Python examples of the documentation are formatted by ruff too: in docstrings and Markdown by `ruff format`,
-  in reStructuredText by `scripts/format_docs_examples.py` (pre-commit hook).
+  in reStructuredText by the pre-commit hook `doccmd`, which runs `ruff format` on the code blocks.
 
 ## Conventions
 

@@ -18,7 +18,9 @@ Run commands in this environment with `uv run`, e.g. `uv run pytest`.
 ## Pre-commit hooks
 
 The hooks in `.pre-commit-config.yaml` lint and format the code (ruff, mypy, …)
-and check the packaging (check-manifest). CI runs them on every pull request. Install them once:
+and check the packaging (check-manifest). CI runs them on every pull request.
+They need Python 3.13 or newer (the hook `doccmd`): if the environment uses an older version,
+recreate it with `uv sync --python 3.13 --all-extras --all-groups`. Install the hooks once:
 
 ```sh
 make hook  # pre-commit install, then a run on all files
