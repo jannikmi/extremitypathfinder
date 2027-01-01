@@ -56,7 +56,8 @@ repos:
         name: format docs examples
         entry: python scripts/format_docs_examples.py
         language: python
-        additional_dependencies: [ "ruff>=0.17.8" ]
+        # pinned to the version of ruff-pre-commit above (update both together)
+        additional_dependencies: [ "ruff==0.17.8" ]
         types: [ rst ]
       # citation metadata (cf. docs/contributing/releasing.md)
       # Note: the hook of cffconvert is not part of a release yet

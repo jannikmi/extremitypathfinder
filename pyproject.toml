@@ -99,6 +99,7 @@ source-include = [
     "scripts/release.py",
     # imported by the tests
     "scripts/docs_figures.py",
+    "scripts/format_docs_examples.py",
     "example.json",
 ]
 
