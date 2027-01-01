@@ -1,0 +1,10 @@
+/* the package name has to fit into one line of the sidebar */
+.sidebar-brand-text {
+  font-size: 1.25rem;
+}
+
+/* the figures are transparent with dark labels: keep them readable in the dark mode
+   (the demo figures have their own dark colors) */
+figure img:not([src*="/demo"]) {
+  background: white;
+}

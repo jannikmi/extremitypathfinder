@@ -71,7 +71,7 @@ benchmark = [
 ]
 docs = [
     "Sphinx",
-    "sphinx-rtd-theme",
+    "furo",
     # the contributing guide is written in Markdown
     "myst-parser",
     # the API documentation includes the plotting functions
@@ -254,7 +254,7 @@ basepython = python3.12
 extras =
 deps =
     Sphinx
-    sphinx-rtd-theme
+    furo
     myst-parser
     matplotlib
 commands =
