@@ -11,7 +11,8 @@ Unreleased
 
 internal:
 
-- linting: ruff replaces flake8, its plugins and pyupgrade, configured in ``pyproject.toml`` (#173).
+- linting and formatting: ruff replaces flake8, its plugins, pyupgrade and blacken-docs,
+  configured in ``pyproject.toml`` (#173).
   Thanks to `zwei0213 <https://github.com/zwei0213>`__!
 - ``zip()`` is called with ``strict=True``: different lengths would raise an error instead of dropping items.
 

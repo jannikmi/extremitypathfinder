@@ -118,6 +118,10 @@ entry-points = ["CONTRIBUTING.md"]
 # the defaults of ruff differ between versions: reject versions older than the pre-commit hook was configured for
 required-version = ">=0.17.8"
 
+[tool.ruff.format]
+# also the examples in docstrings
+docstring-code-format = true
+
 [tool.ruff.lint]
 # In addition to the defaults of ruff:
 # - pycodestyle and Pyflakes (E4, E7, E9, F): selected explicitly, the defaults contain only a part of them
