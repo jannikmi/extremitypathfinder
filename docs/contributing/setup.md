@@ -17,7 +17,7 @@ Run commands in this environment with `uv run`, e.g. `uv run pytest`.
 
 ## Pre-commit hooks
 
-The hooks in `.pre-commit-config.yaml` lint and format the code (ruff, flake8, pyupgrade, …)
+The hooks in `.pre-commit-config.yaml` lint and format the code (ruff, pyupgrade, …)
 and check the packaging (check-manifest). CI runs them on every pull request. Install them once:
 
 ```sh
