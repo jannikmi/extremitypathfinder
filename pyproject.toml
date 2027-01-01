@@ -98,7 +98,11 @@ source-include = [
     "scripts/validate_release.py",
     "scripts/release.py",
     # imported by the tests
+    "scripts/check_contributing_guide.py",
     "scripts/docs_figures.py",
+    # read by the tests (examples, contributing guide)
+    "docs/*.rst",
+    "docs/contributing/*.md",
     "example.json",
 ]
 

@@ -14,6 +14,7 @@ internal:
 - linting and formatting: ruff replaces flake8, its plugins, pyupgrade and blacken-docs,
   configured in ``pyproject.toml`` (#173).
   Thanks to `zwei0213 <https://github.com/zwei0213>`__!
+- the source distribution contains all scripts and documentation pages its tests need.
 - ``zip()`` is called with ``strict=True``: different lengths would raise an error instead of dropping items.
 
 
