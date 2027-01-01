@@ -43,7 +43,7 @@ def _strictly_inside_polygon(point, polygon):
     """Independent ray-casting check; polygon edges are considered outside."""
     x, y = point
     inside = False
-    for point1, point2 in zip(polygon, polygon[1:] + polygon[:1]):
+    for point1, point2 in zip(polygon, polygon[1:] + polygon[:1], strict=True):
         if (
             _orientation(point1, point2, point) == 0.0
             and min(point1[0], point2[0]) <= x <= max(point1[0], point2[0])
@@ -67,10 +67,12 @@ def _assert_valid_path(path, reported_distance, holes):
     assert reported_distance == pytest.approx(measured_distance)
 
     for segment_start, segment_end in itertools.pairwise(path):
-        midpoint = tuple((a + b) / 2.0 for a, b in zip(segment_start, segment_end))
+        midpoint = tuple(
+            (a + b) / 2.0 for a, b in zip(segment_start, segment_end, strict=True)
+        )
         for hole in holes:
             assert not _strictly_inside_polygon(midpoint, hole)
-            for edge_start, edge_end in zip(hole, hole[1:] + hole[:1]):
+            for edge_start, edge_end in zip(hole, hole[1:] + hole[:1], strict=True):
                 assert not _properly_intersects(
                     segment_start,
                     segment_end,

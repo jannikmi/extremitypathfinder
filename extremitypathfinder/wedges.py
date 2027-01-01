@@ -181,7 +181,7 @@ def free_wedges(
 
     return [
         arc
-        for arc, counts in zip(arcs, arc_counts)
+        for arc, counts in zip(arcs, arc_counts, strict=True)
         if not any(counts[p] in blocking_counts[p] for p in polygon_idxs)
     ]
 
@@ -410,7 +410,10 @@ def _find_edges_through_points(
             pts == p2[edge_idxs], axis=1
         )
         for position_idx, edge_idx, p in zip(
-            position_idxs[~is_vertex], edge_idxs[~is_vertex], pts[~is_vertex]
+            position_idxs[~is_vertex],
+            edge_idxs[~is_vertex],
+            pts[~is_vertex],
+            strict=True,
         ):
             if _lies_on_edge(p, p1[edge_idx], p2[edge_idx]):
                 edges_through[chunk_start + int(position_idx)].append(int(edge_idx))
@@ -428,7 +431,9 @@ def _vertex_positions(
     groups = _group_identical(coords)
     positions = coords[[group[0] for group in groups]]
     edges_through = _find_edges_through_points(positions, coords, edge_vertex_idxs)
-    for position_idx, (group, position) in enumerate(zip(groups, positions)):
+    for position_idx, (group, position) in enumerate(
+        zip(groups, positions, strict=True)
+    ):
         yield group, position, edges_through.get(position_idx, [])
 
 
@@ -666,7 +671,9 @@ class Points:
         on_line = same_rep | (_cross(point_vectors, candidate_vectors) == 0.0)
         blocked: set[int] = set()
         for point_idx, candidate in zip(
-            pair_points[on_line].tolist(), pair_candidates[on_line].tolist()
+            pair_points[on_line].tolist(),
+            pair_candidates[on_line].tolist(),
+            strict=True,
         ):
             if candidate in blocked:
                 continue

@@ -131,7 +131,7 @@ class PolygonEnvironment:
             # the error messages give the vertex indices of the input
             holes_reversed = [
                 hole is not input_hole
-                for hole, input_hole in zip(hole_arrays, input_holes)
+                for hole, input_hole in zip(hole_arrays, input_holes, strict=True)
             ]
             if boundary_array is None:
                 utils.check_hole_data_requirements(hole_arrays, holes_reversed)

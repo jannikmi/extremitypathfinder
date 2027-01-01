@@ -240,7 +240,7 @@ def audit_inside_polygon():
                     if e != f:
                         on_edge_rule = any(
                             _lies_on_edge(p, *edge) != exact.on_edge(p, *edge)
-                            for edge in zip(np.roll(poly, 1, axis=0), poly)
+                            for edge in zip(np.roll(poly, 1, axis=0), poly, strict=True)
                         )
                         kind = "via _lies_on_edge()" if on_edge_rule else "ray casting"
                         if one_ulp_off:
@@ -367,7 +367,7 @@ def audit_crossing():
             edges[:, 0], edges[:, 1], edges[:, 2], edges[:, 3]
         )
         c = Counter()
-        for (p1, p2, q1, q2), f in zip(edges, crossing):
+        for (p1, p2, q1, q2), f in zip(edges, crossing, strict=True):
             e = exact.crossing(p1, p2, q1, q2)
             if e != f:
                 c["false positive" if f else "false negative"] += 1

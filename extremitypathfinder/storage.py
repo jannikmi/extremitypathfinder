@@ -236,7 +236,7 @@ def build_graph(stored: StoredEnvironment, extremity_indices: t.IntArray) -> t.G
     # all extremities, also those without edges
     graph: t.Graph = {node: {} for node in extremity_indices.tolist()}
     for u, v, weight in zip(
-        edges[:, 0].tolist(), edges[:, 1].tolist(), stored.weights.tolist()
+        edges[:, 0].tolist(), edges[:, 1].tolist(), stored.weights.tolist(), strict=True
     ):
         graph[u][v] = weight
         graph[v][u] = weight

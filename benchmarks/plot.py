@@ -222,7 +222,7 @@ def memory(results: dict, path: Path):
     for package in COMPARED_PACKAGES:
         xs, ys = _ok_points(results, package, lambda r: r["memory_peak"] / 2**20, BUILT)
         # ru_maxrss has a coarse resolution: tiny maps may show 0
-        points = [(x, y) for x, y in zip(xs, ys) if y > 0]
+        points = [(x, y) for x, y in zip(xs, ys, strict=True) if y > 0]
         _line(ax, [p[0] for p in points], [p[1] for p in points], package)
         # the total: including the baseline of the process (imports, warm-up, input)
         xs, ys = _ok_points(
@@ -235,7 +235,7 @@ def memory(results: dict, path: Path):
             ),
             BUILT,
         )
-        points = [(x, y) for x, y in zip(xs, ys) if y is not None]
+        points = [(x, y) for x, y in zip(xs, ys, strict=True) if y is not None]
         _line(
             ax,
             [p[0] for p in points],
@@ -270,7 +270,7 @@ def memory_retained(results: dict, path: Path):
             xs, ys = _ok_points(
                 results, package, lambda r, key=key: (r.get(key) or 0) / 2**20, BUILT
             )
-            points = [(x, y) for x, y in zip(xs, ys) if y > 0]
+            points = [(x, y) for x, y in zip(xs, ys, strict=True) if y > 0]
             _line(
                 ax,
                 [p[0] for p in points],
@@ -515,7 +515,7 @@ def draw_world_example(ax, results: dict, entry: dict, query_idx: int):
     start, goal = results["world_queries"][query_idx]
 
     for hole in data["holes"]:
-        xs, ys = zip(*hole)
+        xs, ys = zip(*hole, strict=True)
         ax.fill(xs, ys, color=LAND, linewidth=0)
     for package in COMPARED_PACKAGES:
         result = entry["results"].get(package, {})
@@ -530,7 +530,7 @@ def draw_world_example(ax, results: dict, entry: dict, query_idx: int):
         path_coords = result.get("example_paths", {}).get(str(query_idx))
         if not path_coords:
             continue
-        xs, ys = zip(*path_coords)
+        xs, ys = zip(*path_coords, strict=True)
         label = package + (" (invalid)" if failure else "")
         ax.plot(
             xs,
@@ -540,7 +540,13 @@ def draw_world_example(ax, results: dict, entry: dict, query_idx: int):
             linestyle="--" if failure else "-",
             label=label,
         )
-    ax.plot(*zip(start, goal), "o", color="#0b0b0b", markersize=5, linestyle="none")
+    ax.plot(
+        *zip(start, goal, strict=True),
+        "o",
+        color="#0b0b0b",
+        markersize=5,
+        linestyle="none",
+    )
     ax.set_aspect("equal")
     ax.set_xlim(-180, 180)
     ax.set_ylim(-90, 90)

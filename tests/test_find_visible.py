@@ -357,7 +357,7 @@ def _crossing_segments(seed: int):
     candidates = {i for i in range(2 * nr_segments, origin) if distances[i] != 0.0}
     candidate_edges = {
         2 * nr_segments + int(candidate): {int(edge)}
-        for candidate, edge in zip(on_edge, their_edges)
+        for candidate, edge in zip(on_edge, their_edges, strict=True)
     }
     return (
         origin,

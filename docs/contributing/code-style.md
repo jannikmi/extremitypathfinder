@@ -5,10 +5,11 @@ The pre-commit hooks enforce most of the style. Run `make check` (or `uv run pre
 ## Linting and formatting
 
 - **ruff** lints (fixes applied automatically) and formats the code (default line length of 88).
-  The rules are configured in `[tool.ruff.lint]` of `pyproject.toml`: the defaults of ruff, all of `E4`, `E7`, `E9` and `F`,
-  `B`, `C4`, `TID`, a maximum line length of 120 (`E501`) and the safety rules of the package.
+  The rules are configured in `[tool.ruff.lint]` of `pyproject.toml`: the defaults of ruff, rule groups selected
+  completely (the defaults contain only a part of them), a maximum line length of 120 (`E501`) and the safety rules
+  of the package. The defaults differ between versions of ruff, so run the pinned one: `uv run pre-commit run ruff-check`.
   Exceptions per directory (e.g. assertions in `tests/`) are single rules, not whole groups.
-- **pyupgrade** keeps the syntax modern, **blacken-docs** formats code examples in the documentation.
+- **blacken-docs** formats code examples in the documentation.
 
 ## Conventions
 
@@ -23,6 +24,8 @@ The pre-commit hooks enforce most of the style. Run `make check` (or `uv run pre
 - **No assertions in the package:** no `assert` statements in `extremitypathfinder/` (tests are exempt, ruff `S101`). They vanish
   with `python -O`, so they neither validate nor narrow types reliably. Handle the case (an explicit exception or result)
   or restructure the types. Raise an exception for invalid input, never use an assertion for it.
+- **Explicit `zip()`:** pass `strict=True` (ruff `B905`), so that different lengths raise an error instead of silently
+  dropping items. Use `strict=False` only if the lengths differ on purpose.
 - **No casts for the type checker:** do not wrap values in `float()`, `bool()`, `int()` or `typing.cast()` only to
   satisfy mypy: they run on every call, in the innermost loops too. Annotate a local variable instead
   (`rep: float = _compute_repr_n_dist(v)[0]`). Convert only to change the value (e.g. NumPy scalars to Python floats

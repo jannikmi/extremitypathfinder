@@ -82,7 +82,9 @@ def test_inside_polygon():
             border_value,
         ]
 
-        proto_test_case(list(zip(p_test_cases, expected_results)), test_fct)
+        proto_test_case(
+            list(zip(p_test_cases, expected_results, strict=True)), test_fct
+        )
 
 
 @pytest.mark.parametrize("seed", range(5))
