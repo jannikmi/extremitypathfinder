@@ -55,11 +55,6 @@ repos:
         args: [ "--no-build-isolation", "--ignore",  "*.png,*.svg,docs/*,docs/_static/*,docs/contributing/*,paper/*,paper/references/*,paper/references/*/*,AGENTS.md,CLAUDE.md,.claude/*,.claude/skills/*/*,publish.py,readthedocs.yml,uv.lock,pyproject.toml.orig,setup.py,scripts/*,prototypes/*,benchmarks/*,benchmarks/results/*,benchmarks/polyanya/*,benchmarks/polyanya/src/*" ]
         additional_dependencies: [ numpy, "uv_build>=0.14.0,<0.15" ]
 
-  - repo: https://github.com/asottile/pyupgrade
-    rev: v3.22.0
-    hooks:
-      - id: pyupgrade
-
   - repo: local
     hooks:
       # citation metadata (cf. docs/contributing/releasing.md)
