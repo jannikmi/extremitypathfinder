@@ -42,11 +42,15 @@ repos:
           - types-networkx
           - types-shapely
 
-  - repo: https://github.com/asottile/blacken-docs
-    rev: 1.21.0
+  # the Python examples of the documentation: ruff-format does not support reStructuredText (but Markdown)
+  - repo: https://github.com/adamtheturtle/doccmd-pre-commit
+    rev: v2026.12.14
     hooks:
-      - id: blacken-docs
-        additional_dependencies: [ black ]
+      - id: doccmd
+        args: [ "--language=python", "--no-pad-file", "--command=ruff format" ]
+        types_or: [ rst ]
+        # pinned to the version of ruff-pre-commit above (update both together)
+        additional_dependencies: [ "ruff==0.17.8" ]
 
   - repo: https://github.com/mgedmin/check-manifest
     rev: "0.51"
